@@ -1,0 +1,18 @@
+{
+  "name": "claude-code-commands",
+  "owner": {
+    "name": "Taiga Matsumoto",
+    "email": "matsumoto_taiga@outlook.jp"
+  },
+  "metadata": {
+    "description": "Opinionated Claude Code commands for issue-driven development",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "claude-code-commands",
+      "description": "Structured workflows for issue-driven development: fix-issue (Linear ticket → investigation → TDD → PR) and review-pr (PR review against ticket requirements).",
+      "source": "./"
+    }
+  ]
+}

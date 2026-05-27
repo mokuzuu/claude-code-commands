@@ -1,6 +1,6 @@
 # Claude Code Commands
 
-Opinionated [slash commands](https://docs.anthropic.com/en/docs/claude-code/slash-commands) for [Claude Code](https://docs.anthropic.com/en/docs/claude-code/overview) that add structured workflows for issue-driven development.
+A [Claude Code plugin](https://docs.anthropic.com/en/docs/claude-code/plugins) that adds structured workflows for issue-driven development.
 
 ## Commands
 
@@ -33,21 +33,50 @@ Reviews a pull request in two dimensions:
 
 ## Installation
 
-Copy the command files to your Claude Code commands directory:
+### As a plugin (recommended)
+
+Add this marketplace to your Claude Code settings, then install the plugin:
+
+1. Add the marketplace to `~/.claude/settings.json`:
+
+```json
+{
+  "extraKnownMarketplaces": {
+    "claude-code-commands": {
+      "source": {
+        "source": "github",
+        "repo": "mokuzuu/claude-code-commands"
+      }
+    }
+  }
+}
+```
+
+2. Install the plugin:
+
+```
+/plugin install claude-code-commands@claude-code-commands
+```
+
+### Manual copy
+
+Alternatively, copy the skill files directly:
 
 ```bash
 # User-level (available in all projects)
-cp commands/*.md ~/.claude/commands/
+mkdir -p ~/.claude/skills/fix-issue ~/.claude/skills/review-pr
+cp skills/fix-issue/SKILL.md ~/.claude/skills/fix-issue/
+cp skills/review-pr/SKILL.md ~/.claude/skills/review-pr/
 
-# Project-level (available only in this project)
-cp commands/*.md .claude/commands/
+# Or project-level (this project only)
+mkdir -p .claude/skills/fix-issue .claude/skills/review-pr
+cp skills/fix-issue/SKILL.md .claude/skills/fix-issue/
+cp skills/review-pr/SKILL.md .claude/skills/review-pr/
 ```
-
-Then edit the **Configuration** section at the top of each command file to match your project.
 
 ## Configuration
 
-Each command has a `## Configuration` section at the top. Edit these values once — the rest of the command references them. Example for `fix-issue.md`:
+Each command has a `## Configuration` section at the top. Edit these values once — the rest of the command references them. Example for `fix-issue`:
 
 ```markdown
 ## Configuration
@@ -59,6 +88,8 @@ Each command has a `## Configuration` section at the top. Edit these values once
 - **Issue tracker**: Linear
 - **PR template path**: `.github/PULL_REQUEST_TEMPLATE.md`
 ```
+
+If installed as a plugin, edit the Configuration section in the cached skill file at `~/.claude/plugins/cache/claude-code-commands/*/skills/*/SKILL.md`.
 
 ## Dependencies
 
@@ -77,12 +108,12 @@ Each command has a `## Configuration` section at the top. Edit these values once
 | [superpowers plugin](https://github.com/anthropics/claude-plugins-official) | Both | TDD, brainstorming, systematic debugging, code review skills | Commands still work but skip skill invocations |
 | [worktrunk](https://github.com/max-sixty/worktrunk) | Both | Git worktree management | Falls back to `git worktree` |
 | Linear MCP server | Both | Fetch/update issue tickets | Manual ticket context required |
-| [terminal-notifier](https://github.com/julienXX/terminal-notifier) | (notify hook, not included) | macOS notifications | N/A |
 
 ## Notes
 
-- The `{{PLACEHOLDER}}` variables inside the **Implementer Prompt Template** section of `fix-issue.md` are runtime substitutions filled by the orchestrating agent during execution. Do **not** edit these — they are not user configuration.
+- The `{{PLACEHOLDER}}` variables inside the **Implementer Prompt Template** section of `fix-issue` are runtime substitutions filled by the orchestrating agent during execution. Do **not** edit these — they are not user configuration.
 - These commands are designed for issue-driven development with Linear as the issue tracker. To adapt for GitHub Issues, Jira, or other trackers, replace the Linear MCP tool references with your tracker's equivalents.
+- The legacy `commands/` directory is kept for backward compatibility with manual copy installation.
 
 ## License
 

@@ -1,0 +1,13 @@
+{
+  "name": "claude-code-commands",
+  "description": "Opinionated slash commands for issue-driven development: fix-issue (Linear ticket → investigation → TDD → PR) and review-pr (PR review against ticket requirements).",
+  "version": "1.0.0",
+  "author": {
+    "name": "Taiga Matsumoto",
+    "email": "matsumoto_taiga@outlook.jp"
+  },
+  "skills": [
+    "./skills/fix-issue",
+    "./skills/review-pr"
+  ]
+}
